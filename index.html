@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10121a"><meta name="description" content="BINYAZ TEACH - آموزش زبان">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css">
+  <title>BINYAZ TEACH</title>
+</head>
+<body>
+<header><div class="brand"><span>B</span> BINYAZ TEACH</div><span id="status">در حال اتصال…</span></header>
+<main>
+<section id="home" class="hero"><small>LEARN · PRACTICE · MASTER</small><h1>یادگیری زبان،<br><em>قدم‌به‌قدم</em></h1><p>مسیر یادگیری خودت را در BINYAZ TEACH آغاز کن.</p><button id="startBtn">شروع یادگیری</button></section>
+<section id="signup" class="panel hidden"><h2>ساخت حساب زبان‌آموز</h2><p class="muted">یک نام کاربری انتخاب کن تا حساب اولیه‌ات ساخته شود.</p><form id="signupForm"><label>نام کاربری<input id="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required placeholder="مثلاً learner01"></label><button>ساخت حساب</button><p id="signupMsg" class="message"></p></form></section>
+<section id="student" class="hidden"><h2>سلام <span id="studentName"></span> 👋</h2><p class="muted">مسیر یادگیری تو</p><div id="notices"></div><div id="levels" class="cards"></div></section>
+<section id="course" class="hidden"><button class="secondary" id="backStudent">بازگشت</button><h2 id="courseTitle"></h2><div id="classes"></div></section>
+<section id="lesson" class="hidden"><button class="secondary" id="backClasses">بازگشت به کلاس‌ها</button><article id="lessonBody" class="panel"></article></section>
+<section id="adminLogin" class="panel hidden"><h2>ورود مدیر</h2><form id="adminForm"><label>ایمیل مدیر<input id="adminEmail" type="email" required autocomplete="username"></label><label>رمز عبور<input id="adminPassword" type="password" required autocomplete="current-password"></label><button>ورود به پنل</button><p id="adminMsg" class="message"></p></form></section>
+<section id="admin" class="hidden">
+ <div class="adminHead"><h2>پنل مدیریت</h2><button class="secondary" id="adminLogout">خروج</button></div>
+ <div class="tabs"><button data-tab="levelsTab">سطوح و کلاس‌ها</button><button data-tab="lessonsTab">درس‌ها</button><button data-tab="noticesTab">اطلاعیه‌ها</button></div>
+ <div id="levelsTab"><h3>افزودن سطح</h3><form id="levelForm"><input id="levelTitle" placeholder="عنوان سطح" required><input id="levelDesc" placeholder="توضیح سطح"><input id="levelOrder" type="number" value="1" min="1"><button>افزودن سطح</button></form><div id="adminLevels"></div><h3>افزودن کلاس</h3><form id="classForm"><select id="classLevel" required></select><input id="classTitle" placeholder="عنوان کلاس" required><input id="classDesc" placeholder="توضیح کلاس"><button>افزودن کلاس</button></form></div>
+ <div id="lessonsTab" class="hidden"><h3>افزودن درس</h3><form id="lessonForm"><select id="lessonClass" required></select><input id="lessonTitle" placeholder="عنوان درس" required><select id="lessonType"><option value="text">متنی</option><option value="vocabulary">واژگان</option><option value="grammar">گرامر</option><option value="audio">صوتی</option><option value="video">ویدئو</option></select><textarea id="lessonText" placeholder="متن درس"></textarea><input id="mediaUrl" type="url" placeholder="لینک صوت/ویدئو (اختیاری)"><input id="lessonOrder" type="number" value="1" min="1"><button>انتشار درس</button></form><div id="adminLessons"></div></div>
+ <div id="noticesTab" class="hidden"><h3>انتشار اطلاعیه</h3><form id="noticeForm"><input id="noticeTitle" placeholder="عنوان اطلاعیه" required><textarea id="noticeText" placeholder="متن اطلاعیه" required></textarea><button>انتشار اطلاعیه</button></form><div id="adminNotices"></div></div>
+ <p id="adminFeedback" class="message"></p>
+</section>
+</main>
+<nav><button id="homeNav">خانه</button><button id="coursesNav">دوره‌ها</button><button id="adminNav">مدیریت</button></nav>
+<script type="module" src="app.js"></script>
+</body></html>
